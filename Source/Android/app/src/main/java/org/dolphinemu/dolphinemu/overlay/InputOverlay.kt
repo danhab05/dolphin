@@ -994,6 +994,8 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
         val orientation =
             if (resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT) "-Portrait" else ""
 
+        fitStoredPositionsToScreen(orientation)
+
         controllerType = configuredControllerType
 
         val controllerSetting =
@@ -1085,6 +1087,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
                 wiiOnlyPortraitDefaultOverlay()
             }
         }
+        saveReferenceSize(if (isLandscape) "" else "-Portrait")
         refreshControls()
     }
 
@@ -1412,6 +1415,77 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
             .putBoolean("OverlayInitV2", true)
             .putBoolean("OverlayInitV3", true)
             .apply()
+        saveReferenceSize("")
+        saveReferenceSize("-Portrait")
+    }
+
+    /**
+     * DuoFold: positions are stored in pixels of the screen they were computed or placed on. A foldable changes screen size (cover screen 2520x1080, unfolded
+     * 2184x1968), which left the controls in the middle of the unfolded screen. When the size differs from the one the positions were stored for, they are
+     * scaled to the current screen.
+     */
+    private fun fitStoredPositionsToScreen(orientation: String) {
+        val (width, height) = currentScreenSize(orientation)
+        val referenceWidth = preferences.getFloat(REFERENCE_WIDTH_KEY + orientation, 0f)
+        val referenceHeight = preferences.getFloat(REFERENCE_HEIGHT_KEY + orientation, 0f)
+        if (referenceWidth == width && referenceHeight == height) {
+            return
+        }
+
+        if (referenceWidth <= 0f || referenceHeight <= 0f) {
+            // Positions stored before the size was recorded: the screen they belong to is unknown, so start again from the defaults of this screen
+            if (orientation.isEmpty()) {
+                gcDefaultOverlay()
+                wiiDefaultOverlay()
+                wiiClassicDefaultOverlay()
+                wiiOnlyDefaultOverlay()
+            } else {
+                gcPortraitDefaultOverlay()
+                wiiPortraitDefaultOverlay()
+                wiiClassicPortraitDefaultOverlay()
+                wiiOnlyPortraitDefaultOverlay()
+            }
+            saveReferenceSize(orientation)
+            return
+        }
+
+        val scaleX = width / referenceWidth
+        val scaleY = height / referenceHeight
+        val editor = preferences.edit()
+        for ((key, value) in preferences.all) {
+            if (value !is Float || !isPositionKey(key, orientation)) {
+                continue
+            }
+            editor.putFloat(key, if (key.endsWith("-X")) value * scaleX else value * scaleY)
+        }
+        editor.putFloat(REFERENCE_WIDTH_KEY + orientation, width)
+            .putFloat(REFERENCE_HEIGHT_KEY + orientation, height)
+            .apply()
+    }
+
+    private fun isPositionKey(key: String, orientation: String): Boolean {
+        if (!key.endsWith("-X") && !key.endsWith("-Y")) {
+            return false
+        }
+        val isPortraitKey = key.endsWith("-Portrait-X") || key.endsWith("-Portrait-Y")
+        return if (orientation.isEmpty()) !isPortraitKey else isPortraitKey
+    }
+
+    private fun saveReferenceSize(orientation: String) {
+        val (width, height) = currentScreenSize(orientation)
+        preferences.edit()
+            .putFloat(REFERENCE_WIDTH_KEY + orientation, width)
+            .putFloat(REFERENCE_HEIGHT_KEY + orientation, height)
+            .apply()
+    }
+
+    /** Current screen size for an orientation, measured like the default layouts are (long side horizontal in landscape). */
+    private fun currentScreenSize(orientation: String): Pair<Float, Float> {
+        val outMetrics = DisplayMetrics()
+        (context as Activity).windowManager.defaultDisplay.getMetrics(outMetrics)
+        val longSide = maxOf(outMetrics.widthPixels, outMetrics.heightPixels).toFloat()
+        val shortSide = minOf(outMetrics.widthPixels, outMetrics.heightPixels).toFloat()
+        return if (orientation.isEmpty()) longSide to shortSide else shortSide to longSide
     }
 
     private fun gcDefaultOverlay() {
@@ -2366,6 +2440,9 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
                 }
                 return OVERLAY_NONE
             }
+
+        private const val REFERENCE_WIDTH_KEY = "DuoFoldOverlayWidth"
+        private const val REFERENCE_HEIGHT_KEY = "DuoFoldOverlayHeight"
 
         private fun getKey(
             sharedPrefsId: Int,
