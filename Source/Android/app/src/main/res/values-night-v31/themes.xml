@@ -24,7 +24,7 @@
         <item name="colorSurfaceInverse">@color/m3_sys_color_dynamic_dark_surface_variant</item>
         <item name="colorPrimaryInverse">@color/m3_sys_color_dynamic_dark_inverse_primary</item>
 
-        <item name="materialAlertDialogTheme">@style/MaterialDialog</item>
+        <item name="materialAlertDialogTheme">@style/dolphin_MaterialDialog</item>
         <item name="popupTheme">@style/ThemeOverlay.Material3</item>
         <item name="extendedFloatingActionButtonStyle">@style/Widget.Material3.ExtendedFloatingActionButton.Primary</item>
     </style>

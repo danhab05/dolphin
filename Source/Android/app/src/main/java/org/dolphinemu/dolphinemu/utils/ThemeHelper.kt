@@ -32,7 +32,7 @@ object ThemeHelper {
     fun setTheme(activity: AppCompatActivity) {
         // We have to use shared preferences in addition to Dolphin's settings to guarantee that the
         // requested theme id is ready before the onCreate method of any given Activity.
-        val preferences = PreferenceManager.getDefaultSharedPreferences(activity.applicationContext)
+        val preferences = activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE)
         setThemeMode(activity)
         when (preferences.getInt(CURRENT_THEME, DEFAULT)) {
             DEFAULT -> activity.setTheme(R.style.Theme_Dolphin_Main)
@@ -48,7 +48,7 @@ object ThemeHelper {
     }
 
     private fun setThemeMode(activity: AppCompatActivity) {
-        val themeMode = PreferenceManager.getDefaultSharedPreferences(activity.applicationContext)
+        val themeMode = activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE)
             .getInt(CURRENT_THEME_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         activity.delegate.localNightMode = themeMode
         val windowController = WindowCompat.getInsetsController(
@@ -83,49 +83,49 @@ object ThemeHelper {
 
     @JvmStatic
     fun saveTheme(activity: AppCompatActivity, themeValue: Int) {
-        PreferenceManager.getDefaultSharedPreferences(activity.applicationContext).edit()
+        activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE).edit()
             .putInt(CURRENT_THEME, themeValue).apply()
         activity.recreate()
     }
 
     @JvmStatic
     fun deleteThemeKey(activity: AppCompatActivity) {
-        PreferenceManager.getDefaultSharedPreferences(activity.applicationContext).edit()
+        activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE).edit()
             .remove(CURRENT_THEME).apply()
         activity.recreate()
     }
 
     @JvmStatic
     fun saveThemeMode(activity: AppCompatActivity, themeModeValue: Int) {
-        PreferenceManager.getDefaultSharedPreferences(activity.applicationContext).edit()
+        activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE).edit()
             .putInt(CURRENT_THEME_MODE, themeModeValue).apply()
         setThemeMode(activity)
     }
 
     @JvmStatic
     fun deleteThemeModeKey(activity: AppCompatActivity) {
-        PreferenceManager.getDefaultSharedPreferences(activity.applicationContext).edit()
+        activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE).edit()
             .remove(CURRENT_THEME_MODE).apply()
         setThemeMode(activity)
     }
 
     @JvmStatic
     fun saveBackgroundSetting(activity: AppCompatActivity, backgroundValue: Boolean) {
-        PreferenceManager.getDefaultSharedPreferences(activity.applicationContext).edit()
+        activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE).edit()
             .putBoolean(USE_BLACK_BACKGROUNDS, backgroundValue).apply()
         activity.recreate()
     }
 
     @JvmStatic
     fun deleteBackgroundSetting(activity: AppCompatActivity) {
-        PreferenceManager.getDefaultSharedPreferences(activity.applicationContext).edit()
+        activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE).edit()
             .remove(USE_BLACK_BACKGROUNDS).apply()
         activity.recreate()
     }
 
     @JvmStatic
     fun resetThemePreferences(activity: AppCompatActivity, applyImmediately: Boolean = false) {
-        PreferenceManager.getDefaultSharedPreferences(activity.applicationContext).edit()
+        activity.applicationContext.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE).edit()
             .remove(CURRENT_THEME).remove(CURRENT_THEME_MODE).remove(USE_BLACK_BACKGROUNDS).apply()
         activity.delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
         activity.delegate.applyDayNight()

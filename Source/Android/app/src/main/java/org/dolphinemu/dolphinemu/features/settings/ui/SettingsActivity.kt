@@ -25,7 +25,7 @@ import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.dolphinemu.dolphinemu.NativeLibrary
 import org.dolphinemu.dolphinemu.R
-import org.dolphinemu.dolphinemu.databinding.ActivitySettingsBinding
+import org.dolphinemu.dolphinemu.databinding.DolphinActivitySettingsBinding
 import org.dolphinemu.dolphinemu.features.input.model.ControllerInterface
 import org.dolphinemu.dolphinemu.features.settings.model.Settings
 import org.dolphinemu.dolphinemu.features.settings.ui.SettingsFragment.Companion.newInstance
@@ -41,7 +41,7 @@ class SettingsActivity : AppCompatActivity(), SettingsActivityView, ThemeProvide
     private var presenter: SettingsActivityPresenter? = null
     private var dialog: AlertDialog? = null
     private var toolbarLayout: CollapsingToolbarLayout? = null
-    private var binding: ActivitySettingsBinding? = null
+    private var binding: DolphinActivitySettingsBinding? = null
     private lateinit var searchView: SearchView
     private var expandedToolbarHeight = 0
     private var toolbarStateGeneration = 0
@@ -77,7 +77,7 @@ class SettingsActivity : AppCompatActivity(), SettingsActivityView, ThemeProvide
             isMappingAllDevices = savedInstanceState.getBoolean(KEY_MAPPING_ALL_DEVICES)
         }
 
-        binding = ActivitySettingsBinding.inflate(layoutInflater)
+        binding = DolphinActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding!!.root)
 
         val launcher = intent

@@ -106,7 +106,7 @@ object DirectoryInitialization {
         return if (usingLegacyUserDirectory) {
             getLegacyUserDirectoryPath()
         } else {
-            context.getExternalFilesDir(null)
+            context.getExternalFilesDir("wii")
         }
     }
 
@@ -134,7 +134,7 @@ object DirectoryInitialization {
     private fun extractSysDirectory(context: Context) {
         val sysDirectory = File(context.filesDir, "Sys")
 
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = context.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE)
         val revision = NativeLibrary.GetGitRevision()
         if (preferences.getString("sysDirectoryVersion", "") != revision) {
             // There is no extracted Sys directory, or there is a Sys directory from another
@@ -298,7 +298,7 @@ object DirectoryInitialization {
 
     private fun isExternalFilesDirEmpty(context: Context): Boolean {
         val dir =
-            context.getExternalFilesDir(null) ?: return false // External storage not available
+            context.getExternalFilesDir("wii") ?: return false // External storage not available
         val contents = dir.listFiles()
         return contents == null || contents.isEmpty()
     }
@@ -339,7 +339,7 @@ object DirectoryInitialization {
     }
 
     private fun checkThemeSettings(context: Context) {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = context.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE)
         if (IntSetting.MAIN_INTERFACE_THEME.int != preferences.getInt(
                 ThemeHelper.CURRENT_THEME, ThemeHelper.DEFAULT
             )

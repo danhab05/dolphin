@@ -17,7 +17,7 @@
         android:layout_toStartOf="@id/button_load_figure"
         android:contentDescription="@string/create_figure"
         android:tooltipText="@string/create_figure"
-        app:icon="@drawable/ic_add" />
+        app:icon="@drawable/dolphin_ic_add" />
 
     <Button
         android:id="@+id/button_load_figure"
@@ -41,7 +41,7 @@
         android:layout_marginEnd="@dimen/spacing_large"
         android:contentDescription="@string/remove_figure"
         android:tooltipText="@string/remove_figure"
-        app:icon="@drawable/ic_clear" />
+        app:icon="@drawable/dolphin_ic_clear" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/text_figure_name"

@@ -11,31 +11,45 @@ import org.dolphinemu.dolphinemu.utils.DirectoryInitialization
 import org.dolphinemu.dolphinemu.utils.GCAdapter
 import org.dolphinemu.dolphinemu.utils.WiimoteAdapter
 
-class DolphinApplication : Application() {
+/**
+ * DuoFold: Dolphin is embedded in the DuoFold app, which owns the Application class. This holder keeps Dolphin's original entry points (getAppContext,
+ * getAppActivity) and is initialised by DuoFold in the Wii process.
+ */
+class DolphinApplication private constructor(private val application: Application) {
     private val activityTracker = ActivityTracker()
 
-    override fun onCreate() {
-        super.onCreate()
-        instance = this
-        registerActivityLifecycleCallbacks(activityTracker)
+    private fun start() {
+        application.registerActivityLifecycleCallbacks(activityTracker)
         System.loadLibrary("main")
 
-        val usbManager = getSystemService(USB_SERVICE) as UsbManager
+        val usbManager = application.getSystemService(Context.USB_SERVICE) as UsbManager
         GCAdapter.manager = usbManager
         WiimoteAdapter.manager = usbManager
 
-        if (DirectoryInitialization.shouldStart(applicationContext)) {
-            DirectoryInitialization.start(applicationContext)
+        if (DirectoryInitialization.shouldStart(application.applicationContext)) {
+            DirectoryInitialization.start(application.applicationContext)
         }
     }
 
     companion object {
+        /** Process in which every Dolphin component runs, so that the Wii emulator never shares memory or crashes with the DS one. */
+        const val PROCESS_SUFFIX = ":wii"
+
         @JvmStatic
         lateinit var instance: DolphinApplication
             private set
 
         @JvmStatic
-        fun getAppContext(): Context = instance.applicationContext
+        fun initialize(application: Application) {
+            if (::instance.isInitialized) {
+                return
+            }
+            instance = DolphinApplication(application)
+            instance.start()
+        }
+
+        @JvmStatic
+        fun getAppContext(): Context = instance.application.applicationContext
 
         @JvmStatic
         fun getAppActivity(): Activity? = instance.activityTracker.currentActivity

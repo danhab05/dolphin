@@ -60,7 +60,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
 
     private val preferences: SharedPreferences
         get() =
-            PreferenceManager.getDefaultSharedPreferences(DolphinApplication.getAppContext())
+            DolphinApplication.getAppContext().getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE)
 
     init {
         if (!preferences.getBoolean("OverlayInitV3", false))
@@ -2316,7 +2316,11 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
             // Determine the button size based on the smaller screen dimension.
             // This makes sure the buttons are the same size in both portrait and landscape.
             val dm = context.resources.displayMetrics
+            // DuoFold: default positions are spread along the long side, sizes follow the short side. On a nearly square screen (Galaxy Z Fold, unfolded) the
+            // buttons would then overlap: size them as if the screen were 16:9 at most.
+            val longSide = dm.widthPixels.coerceAtLeast(dm.heightPixels)
             val minScreenDimension = dm.widthPixels.coerceAtMost(dm.heightPixels)
+                .coerceAtMost((longSide * 9 / 16f).toInt())
 
             val maxBitmapDimension = bitmap.width.coerceAtLeast(bitmap.height)
             val bitmapScale = scale * minScreenDimension / maxBitmapDimension

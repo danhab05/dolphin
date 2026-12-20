@@ -81,7 +81,7 @@ object StartupHandler {
     }
 
     private fun getSessionTimestamp(context: Context): Instant {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = context.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE)
         val timestamp = preferences.getLong(SESSION_TIMESTAMP, 0)
         return Instant.ofEpochMilli(timestamp)
     }
@@ -91,7 +91,7 @@ object StartupHandler {
      */
     @JvmStatic
     fun updateSessionTimestamp(context: Context) {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = context.getSharedPreferences("dolphin_preferences", android.content.Context.MODE_PRIVATE)
         val prefsEditor = preferences.edit()
         prefsEditor.putLong(SESSION_TIMESTAMP, Instant.now().toEpochMilli())
         prefsEditor.apply()

@@ -93,7 +93,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_search"
+                        app:srcCompat="@drawable/dolphin_ic_search"
                         app:tint="?android:attr/textColorSecondary" />
 
                     <TextView
