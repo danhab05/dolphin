@@ -83,14 +83,15 @@
     <!-- Horizontal Wiimote -->
     <integer name="WIIMOTE_RIGHT_X">48</integer>
     <integer name="WIIMOTE_RIGHT_Y">187</integer>
-    <integer name="WIIMOTE_H_BUTTON_A_X">890</integer>
-    <integer name="WIIMOTE_H_BUTTON_A_Y">734</integer>
-    <integer name="WIIMOTE_H_BUTTON_B_X">731</integer>
-    <integer name="WIIMOTE_H_BUTTON_B_Y">715</integer>
-    <integer name="WIIMOTE_H_BUTTON_1_X">867</integer>
-    <integer name="WIIMOTE_H_BUTTON_1_Y">303</integer>
-    <integer name="WIIMOTE_H_BUTTON_2_X">925</integer>
-    <integer name="WIIMOTE_H_BUTTON_2_Y">103</integer>
+    <!-- DuoFold: sideways Wii Remote with 1 and 2 at the bottom right, like a NES pad (2 was half off-screen at the top) -->
+    <integer name="WIIMOTE_H_BUTTON_A_X">845</integer>
+    <integer name="WIIMOTE_H_BUTTON_A_Y">400</integer>
+    <integer name="WIIMOTE_H_BUTTON_B_X">690</integer>
+    <integer name="WIIMOTE_H_BUTTON_B_Y">280</integer>
+    <integer name="WIIMOTE_H_BUTTON_1_X">770</integer>
+    <integer name="WIIMOTE_H_BUTTON_1_Y">815</integer>
+    <integer name="WIIMOTE_H_BUTTON_2_X">895</integer>
+    <integer name="WIIMOTE_H_BUTTON_2_Y">770</integer>
 
     <!-- Default Wii portrait layout -->
     <integer name="WIIMOTE_BUTTON_A_PORTRAIT_X">769</integer>

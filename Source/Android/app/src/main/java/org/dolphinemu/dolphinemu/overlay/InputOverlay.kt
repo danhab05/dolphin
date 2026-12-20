@@ -66,6 +66,16 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
         if (!preferences.getBoolean("OverlayInitV3", false))
             defaultOverlay()
 
+        // DuoFold: new default places for the sideways Wii Remote buttons, applied once to layouts made before them
+        if (!preferences.getBoolean(SIDEWAYS_LAYOUT_V1_KEY, false)) {
+            // Bring every stored position to this screen first, so that the reference size stays valid for all of them
+            fitStoredPositionsToScreen("")
+            fitStoredPositionsToScreen("-Portrait")
+            wiiOnlyDefaultOverlay()
+            wiiOnlyPortraitDefaultOverlay()
+            preferences.edit().putBoolean(SIDEWAYS_LAYOUT_V1_KEY, true).apply()
+        }
+
         // Set the on touch listener.
         setOnTouchListener(this)
 
@@ -2441,6 +2451,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) : SurfaceView(contex
                 return OVERLAY_NONE
             }
 
+        private const val SIDEWAYS_LAYOUT_V1_KEY = "DuoFoldSidewaysLayoutV2"
         private const val REFERENCE_WIDTH_KEY = "DuoFoldOverlayWidth"
         private const val REFERENCE_HEIGHT_KEY = "DuoFoldOverlayHeight"
 
