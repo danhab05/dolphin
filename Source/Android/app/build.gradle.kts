@@ -36,13 +36,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.dolphinemu.dolphinemu"
+        applicationId = "dev.danhabib.duofold.wii"
         minSdk = 24
         targetSdk = 37
 
-        versionCode = getBuildVersionCode()
+        versionCode = 26092
 
-        versionName = getGitVersion()
+        versionName = "2609b"
 
         buildConfigField("String", "GIT_HASH", "\"${getGitHash()}\"")
         buildConfigField("String", "BRANCH", "\"${getBranch()}\"")
@@ -69,7 +69,7 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
 
-            resValue("string", "app_name_suffixed", "Dolphin Emulator")
+            resValue("string", "app_name_suffixed", "DuoFold Wii")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -91,7 +91,7 @@ android {
     externalNativeBuild {
         cmake {
             path = file("../../../CMakeLists.txt")
-            version = "3.25.0+"
+            version = "3.31.6"
         }
     }
     namespace = "org.dolphinemu.dolphinemu"
@@ -108,7 +108,10 @@ android {
                 arguments(
                     "-DANDROID_STL=c++_static",
                     "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
-                    "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+                    "-DCMAKE_BUILD_TYPE=Release",
+                    "-DCMAKE_JOB_POOLS=compile=6;link=2",
+                    "-DCMAKE_JOB_POOL_COMPILE=compile",
+                    "-DCMAKE_JOB_POOL_LINK=link"
                     // , "-DENABLE_GENERIC=ON"
                 )
 
